@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bakdolot | My First Web Server</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e3a5f;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --card: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Ubuntu, "DejaVu Sans", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 64px 20px 32px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.4rem);
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 1.1rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      70%  { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px 48px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      color: var(--accent);
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    p { margin-bottom: 10px; }
+
+    .name { color: var(--accent2); font-weight: 600; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .card {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: rgba(167, 139, 250, 0.15);
+    }
+
+    .card .icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+
+    .slogan {
+      text-align: center;
+      border-color: rgba(167, 139, 250, 0.5);
+    }
+
+    .slogan .big {
+      font-size: clamp(1.6rem, 5vw, 2.4rem);
+      font-weight: 700;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .slogan .small { color: var(--muted); font-style: italic; margin-top: 6px; }
+
+    code {
+      font-family: "Ubuntu Mono", "DejaVu Sans Mono", monospace;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      color: #86efac;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0 20px 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to My First Web Server</h1>
+    <p class="subtitle">A personal website hosted with NGINX on Ubuntu</p>
+    <span class="status"><span class="dot"></span> Server status: online</span>
+  </header>
+
+  <main>
+    <section>
+      <h2>About me</h2>
+      <p>Hello! My name is <span class="name">Bakdolot</span>.</p>
+      <p>
+        I am a student who is learning to become a junior system administrator.
+        I am discovering how Linux works, how computers talk to each other over a
+        network, and how websites reach your browser. This page is my very first
+        website, and it is served by my own web server.
+      </p>
+    </section>
+
+    <section>
+      <h2>My interests &amp; skills</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="icon">🐧</span>
+          <h3>Linux</h3>
+          <p>Terminal, commands and Ubuntu</p>
+        </div>
+        <div class="card">
+          <span class="icon">🌐</span>
+          <h3>Web servers</h3>
+          <p>NGINX, HTTP and hosting a site</p>
+        </div>
+        <div class="card">
+          <span class="icon">🔐</span>
+          <h3>Networking &amp; SSH</h3>
+          <p>Remote and secure connections</p>
+        </div>
+        <div class="card">
+          <span class="icon">💻</span>
+          <h3>HTML &amp; CSS</h3>
+          <p>Building and styling web pages</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slogan">
+      <h2>My slogan</h2>
+      <p class="big">Learn. Build. Deploy.</p>
+      <p class="small">"Every big server starts with one small <code>index.html</code>."</p>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 YOUR NAME &middot; Served by NGINX on Ubuntu
+  </footer>
+
+</body>
+</html>
